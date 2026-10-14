@@ -87,6 +87,8 @@ You can find a documentation of goverter here: https://goverter.jmattheis.de/
 // goverter:extend deprecatedStrFromDeprecationSchema
 // goverter:extend deprecatedTimeFromDeprecationSchema
 // goverter:extend deprecatedTimePtrSchemaFromDeprecation
+// goverter:extend inferenceTokenFromInt64
+// goverter:extend int64FromInferenceToken
 type converter interface {
 
 	// goverter:map Error.Code ErrorCode
@@ -443,6 +445,22 @@ type converter interface {
 	SchemaFromStorageBoxSubaccountResetPasswordOpts(StorageBoxSubaccountResetPasswordOpts) schema.StorageBoxSubaccountResetPasswordRequest
 	SchemaFromStorageBoxSubaccountUpdateAccessSettingsOpts(StorageBoxSubaccountUpdateAccessSettingsOpts) schema.StorageBoxSubaccountUpdateAccessSettingsRequest
 	SchemaFromStorageBoxSubaccountChangeHomeDirectoryOpts(StorageBoxSubaccountChangeHomeDirectoryOpts) schema.StorageBoxSubaccountChangeHomeDirectoryRequest
+
+	// InferenceModel
+	InferenceModelFromSchema(model schema.InferenceModel) *InferenceModel
+	SchemaFromInferenceModel(model *InferenceModel) schema.InferenceModel
+
+	// InferenceToken
+	InferenceTokenFromSchema(model schema.InferenceToken) *InferenceToken
+	SchemaFromInferenceToken(model *InferenceToken) schema.InferenceToken
+	SchemaFromInferenceTokenModel(model *InferenceTokenModel) schema.InferenceTokenModel
+	SchemaFromInferenceTokenCreateOpts(InferenceTokenCreateOpts) schema.InferenceTokenCreateRequest
+	SchemaFromInferenceTokenUpdateOpts(InferenceTokenUpdateOpts) schema.InferenceTokenUpdateRequest
+	InferenceTokenModelFromSchema(model schema.InferenceTokenModel) *InferenceTokenModel
+
+	// InferenceTokenType
+	InferenceTokenTypeFromSchema(model schema.InferenceTokenType) *InferenceTokenType
+	SchemaFromInferenceTokenType(model *InferenceTokenType) schema.InferenceTokenType
 }
 
 func schemaActionErrorFromAction(a Action) *schema.ActionError {
@@ -1175,4 +1193,15 @@ func schemaPtrFromDatacenterServerTypes(dst DatacenterServerTypes) *schema.Datac
 		return nil
 	}
 	return new(schemaFromDatacenterServerTypes(dst))
+}
+
+func inferenceTokenFromInt64(id int64) *InferenceToken {
+	return &InferenceToken{ID: id}
+}
+
+func int64FromInferenceToken(it *InferenceToken) int64 {
+	if it == nil {
+		return 0
+	}
+	return it.ID
 }
