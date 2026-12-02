@@ -1,5 +1,30 @@
 # Changelog
 
+## [v2.54.0](https://github.com/hetznercloud/hcloud-go/releases/tag/v2.54.0)
+
+[Compare to previous version](https://github.com/hetznercloud/hcloud-go/compare/v2.53.0...v2.54.0)
+
+### New Inference API
+
+The new [Hetzner Inference management API](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) is now generally available. It provides endpoints for creating and managing Inference Tokens and listing available models.
+
+To use the Hetzner Inference API itself, you must use `inference.hetzner.com` as explained in the article [Getting started with the Inference API](https://docs.hetzner.com/ai/inference-api/getting-started/quickstart/#step-2-store-the-inference-token).
+
+Support for the Inference management API in hcloud-go is released as experimental, see the [experimental tracking issue](https://github.com/hetznercloud/hcloud-go/issues/975) for details.
+
+More information can be found in the [changelog](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
+
+### Features
+
+- **exp**: add generic deprecationutil.Message helper (#965) ([58b701b](https://github.com/hetznercloud/hcloud-go/commit/58b701b9e46d378c9fba492e4128d683f0c4bfe0))
+- add experimental support for the Inference API (#976) ([c2fb7cd](https://github.com/hetznercloud/hcloud-go/commit/c2fb7cd3e2375e14a28499b35a36550cb2093ac9))
+
+### Bug Fixes
+
+- do not send empty json body in volume detach (#955) ([9adc140](https://github.com/hetznercloud/hcloud-go/commit/9adc140755042b41d7a1d865d8c1afe94535b5d6))
+- preserve caller action slice when waiting (#968) ([5b7086b](https://github.com/hetznercloud/hcloud-go/commit/5b7086b1c3f1582b206bfc7539c23370f7748219))
+- panic in primary IP pricing list (#970) ([6e944f8](https://github.com/hetznercloud/hcloud-go/commit/6e944f88fbd525d57d655434b8ece2f75ec963a0))
+
 ## [v2.53.0](https://github.com/hetznercloud/hcloud-go/releases/tag/v2.53.0)
 
 [Compare to previous version](https://github.com/hetznercloud/hcloud-go/compare/v2.52.0...v2.53.0)
