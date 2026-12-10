@@ -7,7 +7,9 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 
+	"github.com/hetznercloud/hcloud-go/v2/hcloud/exp/mockutil"
 	"github.com/hetznercloud/hcloud-go/v2/hcloud/schema"
 )
 
@@ -206,6 +208,43 @@ func TestFloatingIPClientGetByNameEmpty(t *testing.T) {
 	if floatingIP != nil {
 		t.Fatal("unexpected Floating IP")
 	}
+}
+
+func TestFloatingIPClientGetByIP(t *testing.T) {
+	t.Run("GetByIP", func(t *testing.T) {
+		ctx, server, client := makeTestUtils(t)
+
+		server.Expect([]mockutil.Request{
+			{
+				Method: "GET", Path: "/floating_ips?ip=127.0.0.1",
+				Status: 200,
+				JSONRaw: `{
+					"floating_ips": [{ "id": 42 }]
+				}`,
+			},
+		})
+
+		floatingIP, _, err := client.FloatingIP.GetByIP(ctx, "127.0.0.1")
+		require.NoError(t, err)
+		require.NotNil(t, floatingIP, "no floating IP")
+		assert.Equal(t, int64(42), floatingIP.ID)
+	})
+
+	t.Run("GetByIP (empty)", func(t *testing.T) {
+		ctx, server, client := makeTestUtils(t)
+
+		server.Expect([]mockutil.Request{
+			{
+				Method: "GET", Path: "/floating_ips?ip=123.123.123.123",
+				Status:  200,
+				JSONRaw: `{}`,
+			},
+		})
+
+		floatingIP, _, err := client.FloatingIP.GetByIP(ctx, "123.123.123.123")
+		require.NoError(t, err)
+		assert.Nil(t, floatingIP, "expected no floating IP")
+	})
 }
 
 func TestFloatingIPClientList(t *testing.T) {
