@@ -114,6 +114,16 @@ func (c *FloatingIPClient) GetByID(ctx context.Context, id int64) (*FloatingIP, 
 	return FloatingIPFromSchema(respBody.FloatingIP), resp, nil
 }
 
+// GetByIP retrieves a Floating IP by its IP Address. If the Floating IP does not exist, nil is returned.
+func (c *FloatingIPClient) GetByIP(ctx context.Context, ip string) (*FloatingIP, *Response, error) {
+	if ip == "" {
+		return nil, nil, nil
+	}
+	return firstBy(func() ([]*FloatingIP, *Response, error) {
+		return c.List(ctx, FloatingIPListOpts{IP: ip})
+	})
+}
+
 // GetByName retrieves a Floating IP by its name. If the Floating IP does not exist, nil is returned.
 func (c *FloatingIPClient) GetByName(ctx context.Context, name string) (*FloatingIP, *Response, error) {
 	return firstByName(name, func() ([]*FloatingIP, *Response, error) {
@@ -131,6 +141,7 @@ func (c *FloatingIPClient) Get(ctx context.Context, idOrName string) (*FloatingI
 type FloatingIPListOpts struct {
 	ListOpts
 	Name string
+	IP   string
 	Sort []string
 }
 
@@ -138,6 +149,9 @@ func (l FloatingIPListOpts) Values() url.Values {
 	vals := l.ListOpts.Values()
 	if l.Name != "" {
 		vals.Add("name", l.Name)
+	}
+	if l.IP != "" {
+		vals.Add("ip", l.IP)
 	}
 	for _, sort := range l.Sort {
 		vals.Add("sort", sort)

@@ -11,6 +11,8 @@ type IFloatingIPClient interface {
 	// GetByID retrieves a Floating IP by its ID. If the Floating IP does not exist,
 	// nil is returned.
 	GetByID(ctx context.Context, id int64) (*FloatingIP, *Response, error)
+	// GetByIP retrieves a Floating IP by its IP Address. If the Floating IP does not exist, nil is returned.
+	GetByIP(ctx context.Context, ip string) (*FloatingIP, *Response, error)
 	// GetByName retrieves a Floating IP by its name. If the Floating IP does not exist, nil is returned.
 	GetByName(ctx context.Context, name string) (*FloatingIP, *Response, error)
 	// Get retrieves a Floating IP by its ID if the input can be parsed as an integer, otherwise it
