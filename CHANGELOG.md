@@ -1,5 +1,13 @@
 # Changelog
 
+## [v2.55.0](https://github.com/hetznercloud/hcloud-go/releases/tag/v2.55.0)
+
+[Compare to previous version](https://github.com/hetznercloud/hcloud-go/compare/v2.54.0...v2.55.0)
+
+### Features
+
+- add `GetByIP` function to Floating IP resource. (#979) ([5aa96c8](https://github.com/hetznercloud/hcloud-go/commit/5aa96c837ce5cd8517420eb6a7430d31ebd01c51))
+
 ## [v2.54.0](https://github.com/hetznercloud/hcloud-go/releases/tag/v2.54.0)
 
 [Compare to previous version](https://github.com/hetznercloud/hcloud-go/compare/v2.53.0...v2.54.0)
