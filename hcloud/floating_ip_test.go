@@ -237,7 +237,9 @@ func TestFloatingIPClientGetByIP(t *testing.T) {
 			{
 				Method: "GET", Path: "/floating_ips?ip=123.123.123.123",
 				Status:  200,
-				JSONRaw: `{}`,
+				JSONRaw: `{
+					"floating_ips": []
+				}`,
 			},
 		})
 
