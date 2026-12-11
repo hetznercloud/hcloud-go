@@ -236,7 +236,7 @@ func TestFloatingIPClientGetByIP(t *testing.T) {
 		server.Expect([]mockutil.Request{
 			{
 				Method: "GET", Path: "/floating_ips?ip=123.123.123.123",
-				Status:  200,
+				Status: 200,
 				JSONRaw: `{
 					"floating_ips": []
 				}`,
