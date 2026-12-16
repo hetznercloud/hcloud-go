@@ -59,6 +59,7 @@ linters:
           - errcheck
           - gosec
           - noctx
+          - errchkjson
         path: _test\.go
       - linters:
           - testifylint
