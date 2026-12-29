@@ -15,8 +15,12 @@ func ValidateResourceLabels(labels map[string]any) (bool, error) {
 			return false, fmt.Errorf("label key '%s' is not correctly formatted", k)
 		}
 
-		if match := valueRegexp.MatchString(v.(string)); !match {
-			return false, fmt.Errorf("label value '%s' (key: %s) is not correctly formatted", v, k)
+		value, ok := v.(string)
+		if !ok {
+			return false, fmt.Errorf("label value '%v' (key: %s) is not a string", v, k)
+		}
+		if match := valueRegexp.MatchString(value); !match {
+			return false, fmt.Errorf("label value '%s' (key: %s) is not correctly formatted", value, k)
 		}
 	}
 	return true, nil

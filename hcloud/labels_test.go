@@ -69,3 +69,15 @@ func TestCheckLabels(t *testing.T) {
 		}
 	})
 }
+
+func TestValidateResourceLabelsNonStringValues(t *testing.T) {
+	for _, value := range []any{42, true, nil, []string{"a"}} {
+		ok, err := ValidateResourceLabels(map[string]any{"env": value})
+		if err == nil {
+			t.Errorf("value %#v: expected error, got ok=%v", value, ok)
+		}
+		if ok {
+			t.Errorf("value %#v: expected ok=false", value)
+		}
+	}
+}
